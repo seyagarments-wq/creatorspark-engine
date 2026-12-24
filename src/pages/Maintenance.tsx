@@ -1,37 +1,25 @@
-import { Snowflake, LockKeyhole, ArrowUpRight } from "lucide-react";
-import logo from "@/assets/logo.png";
+const titles = ["Critical Error", "System Error", "Access Denied", "Creators Control", "Warning", "Application Error", "Maintenance", "Connection Error"];
 
 export default function Maintenance() {
   return (
-    <main className="freeze-page">
-      <div className="freeze-grid" aria-hidden="true" />
-      <header className="freeze-header">
-        <div className="flex items-center gap-3">
-          <img src={logo} alt="" className="h-9 w-9 rounded-xl object-contain" />
-          <span className="font-semibold tracking-tight">Creators Control</span>
+    <main className="error-desktop" aria-label="Site frozen for maintenance">
+      <div className="error-window-pile" aria-hidden="true">
+        {Array.from({ length: 44 }, (_, i) => (
+          <div className="retro-window" key={i} style={{ left: `${((i * 37) % 116) - 12}%`, top: `${((i * 29) % 112) - 10}%`, width: `${240 + (i % 4) * 38}px`, transform: `rotate(${i % 3 - 1}deg)` }}>
+            <div className="retro-title"><span>{titles[i % titles.length]}</span><span className="retro-close">×</span></div>
+            <div className="retro-body"><span className="retro-error-icon">×</span><p>{i % 2 === 0 ? "Access to this application is unavailable." : "The application has been frozen."}</p></div>
+            <div className="retro-button-look">OK</div>
+          </div>
+        ))}
+      </div>
+      <section className="retro-window error-main-window" aria-labelledby="maintenance-title">
+        <div className="retro-title"><span>Creators Control — Maintenance</span><span className="retro-close" aria-hidden="true">×</span></div>
+        <div className="error-main-body">
+          <span className="retro-error-icon" aria-hidden="true">×</span>
+          <div><h1 id="maintenance-title">Access denied.</h1><p>Site frozen for maintenance.</p></div>
         </div>
-        <span className="freeze-status"><span /> SYSTEM PAUSED</span>
-      </header>
-
-      <section className="freeze-content" aria-labelledby="freeze-heading">
-        <div className="freeze-orbit" aria-hidden="true">
-          <div className="freeze-ring freeze-ring-outer" />
-          <div className="freeze-ring freeze-ring-inner" />
-          <div className="freeze-core"><Snowflake strokeWidth={1} /></div>
-          <span className="freeze-orbit-label">CONTROL / ON ICE</span>
-        </div>
-        <div className="freeze-eyebrow"><LockKeyhole size={13} /> MAINTENANCE MODE</div>
-        <h1 id="freeze-heading">A little pause.<br /><span>A cooler comeback.</span></h1>
-        <p className="freeze-description">Creators Control is on ice for now.<br />Admin and creator access is temporarily paused.</p>
-        <div className="freeze-notice">
-          <Snowflake size={20} className="shrink-0" />
-          <div><strong>All access is frozen</strong><p>Already signed in? Your workspace is paused too.<br />Check back once maintenance has been lifted.</p></div>
-          <ArrowUpRight size={18} className="freeze-notice-arrow" aria-hidden="true" />
-        </div>
-        <p className="freeze-small">No action needed. Just a moment off the clock.</p>
+        <div className="error-main-actions"><button type="button" disabled className="retro-button-look">Unavailable</button></div>
       </section>
-
-      <footer className="freeze-footer"><span>CREATORS CONTROL</span><span>PAUSED. NOT GONE.</span><span>STATUS / FROZEN</span></footer>
     </main>
   );
 }
