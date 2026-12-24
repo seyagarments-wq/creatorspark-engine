@@ -13,7 +13,8 @@ import Landing from "./pages/Landing";
 import NotFound from "./pages/NotFound";
 import Maintenance from "./pages/Maintenance";
 
-const MAINTENANCE_MODE = false;
+// Reversible deployment-level UI gate. This does not disable the external Auth API.
+const MAINTENANCE_MODE = true;
 
 // Lazy-loaded pages — only downloaded when the route is visited
 const ContentReviewPreview = lazy(() => import("./pages/dev/ContentReviewPreview"));
